@@ -57,4 +57,3 @@ include 'config/app.php';
 
 </nav>
  </div>
-  

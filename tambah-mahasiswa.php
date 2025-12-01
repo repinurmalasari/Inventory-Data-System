@@ -20,8 +20,7 @@ if(isset($_POST['tambah'])) {
     if (create_mahasiswa($_POST) > 0 ) {
         echo "<script>
                 alert('Data Mahasiswa Berhasil Ditambahkan');
-                document.location.href = 'mahasisw
-php';
+                document.location.href = 'mahasiswa.php';
               </script>";
     } else {
         echo "<script>
@@ -104,4 +103,3 @@ php';
     </script>
 
     <?php include 'layout/footer.php'; ?>
-    <?php include 'layout/footer2.php'; ?>

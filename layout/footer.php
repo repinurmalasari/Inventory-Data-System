@@ -1,16 +1,16 @@
 <footer class="main-footer">
-    <strong>Copyright &copy; 2014-2021 <a href="https://adminlte.io">AdminLTE.io</a>.</strong>
-    All rights reserved.
+    <strong>&copy; 2025 <a href="https://adminlte.io">Inventory Data System</a>.</strong>
+    Developed by Repi Nurmalasari.
     <div class="float-right d-none d-sm-inline-block">
       <b>Version</b> 3.2.0
     </div>
-  </footer>
+</footer>
 
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
+<!-- Control Sidebar -->
+<aside class="control-sidebar control-sidebar-dark">
     <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+</aside>
+<!-- /.control-sidebar -->
 </div>
 <!-- ./wrapper -->
 
@@ -42,14 +42,8 @@
 <script src="assets-template/plugins/summernote/summernote-bs4.min.js"></script>
 <!-- overlayScrollbars -->
 <script src="assets-template/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
-<!-- AdminLTE App -->
-<script src="assets-template/dist/js/adminlte.js"></script>
-<!-- AdminLTE for demo purposes -->
-<script src="assets-template/dist/js/demo.js"></script>
-<!-- AdminLTE dashboard demo (This is only for demo purposes) -->
-<script src="assets-template/dist/js/pages/dashboard.js"></script>
 
-<!-- DataTables  & Plugins -->
+<!-- DataTables & Plugins -->
 <script src="assets-template/plugins/datatables/jquery.dataTables.min.js"></script>
 <script src="assets-template/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
 <script src="assets-template/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
@@ -62,9 +56,62 @@
 <script src="assets-template/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
 <script src="assets-template/plugins/datatables-buttons/js/buttons.print.min.js"></script>
 <script src="assets-template/plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+
+<!-- FontAwesome -->
+<script defer src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" 
+integrity="sha384-rOA1PnstxnOBLzCLMcre8ybwbTmemjzdNlILg8O7z1lUkLXozs4DHonlDtnE7fpc" 
+crossorigin="anonymous"></script>
+
+<!-- CKEditor -->
+<script src="https://cdn.ckeditor.com/4.20.2/full/ckeditor.js"></script>
+<script src="assets/ckfinder/ckfinder.js"></script>
+
+<!-- AdminLTE App -->
+<script src="assets-template/dist/js/adminlte.js"></script>
+<!-- AdminLTE demo -->
+<script src="assets-template/dist/js/demo.js"></script>
+
+<!-- Initialize Scripts -->
 <script>
   $(function () {
-    $("#example1").DataTable();
+    // Initialize DataTable hanya jika element ada
+    if ($("#example2").length) {
+      $("#example2").DataTable();
+    }
+    
+    if ($('#example').length) {
+      $('#example').DataTable();
+    }
+    
+    // Initialize CKEditor hanya jika element ada
+    if ($('#alamat').length && typeof CKEDITOR !== 'undefined') {
+      CKEDITOR.replace('alamat', {
+          filebrowserBrowseUrl: 'assets/ckfinder/ckfinder.html',
+          filebrowserUploadUrl: 'assets/ckfinder/core/connector/php/connector.php?command=QuickUpload&type=Files',
+          height: '400px'
+      });
+    }
+
+    //DataTables Serverside
+    if ($('#serverside').length) {
+        $('#serverside').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: {
+          url: 'mahasiswa-serverside.php?action=table_data',
+          type: 'POST'
+        },
+        "dataType": "json",
+        columns: [
+            { data: 'no' },
+            { data: 'nama' },
+            { data: 'prodi' },
+            { data: 'jk' },
+            { data: 'telepon' },
+            { data: 'aksi' }
+        ]
+    });
+}
   });
 </script>
 
