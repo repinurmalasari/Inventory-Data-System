@@ -128,12 +128,11 @@ if (isset($_POST['tambah'])) {
                                 </div>
                             </div>
                             <div class="card-footer">
-                                
-                                <a href="index.php" class="btn btn-secondary btn-lg ml-2">
+                                <a href="index.php" class="btn btn-secondary btn-sm-custom">
                                     <i class="fas fa-arrow-left"></i> Kembali
                                 </a>
 
-                                <button type="submit" name="tambah" class="btn btn-primary btn-lg" title="Kirim email">
+                                <button type="submit" name="tambah" class="btn btn-primary btn-sm-custom" title="Kirim email">
                                     <i class="fas fa-paper-plane"></i> Kirim Email
                                 </button>
                             </div>
@@ -153,20 +152,40 @@ if (isset($_POST['tambah'])) {
     }
     
     .form-control-lg:focus {
-        border-color: #007bff;
-        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        border-color: #17a2b8;
+        box-shadow: 0 0 0 0.2rem rgba(23, 162, 184, 0.25);
     }
     
-    .btn-lg {
-        padding: 0.75rem 2rem;
-        font-weight: 600;
-        border-radius: 0.5rem;
+    /* Tombol Kecil Custom */
+    .btn-sm-custom {
+        padding: 0.5rem 1.25rem;
+        font-weight: 500;
+        font-size: 0.95rem;
+        border-radius: 0.4rem;
         transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        border: none;
+        color: white;
     }
     
     .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+        box-shadow: 0 4px 12px rgba(23, 162, 184, 0.4);
+    }
+    
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+        color: white;
+    }
+    
+    .btn-secondary:hover {
+        background-color: #5a6268;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
     }
     
     .card {
@@ -177,7 +196,7 @@ if (isset($_POST['tambah'])) {
     }
     
     .card-header {
-        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
         border: none;
         padding: 1.5rem;
     }
@@ -197,9 +216,9 @@ if (isset($_POST['tambah'])) {
     .card-footer {
         background-color: white;
         border-top: 1px solid #e3e6f0;
-        padding: 1.5rem 2rem;
+        padding: 1.25rem 2rem;
         display: flex;
-        gap: 1rem;
+        gap: 0.75rem;
     }
     
     .form-group label {
@@ -217,6 +236,23 @@ if (isset($_POST['tambah'])) {
     .text-info {
         color: #17a2b8 !important;
         margin-right: 0.5rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 576px) {
+        .btn-sm-custom {
+            padding: 0.45rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .card-footer {
+            flex-direction: column;
+            padding: 1rem 1.5rem;
+        }
+        
+        .card-footer .btn {
+            width: 100%;
+        }
     }
 </style>
 

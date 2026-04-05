@@ -1,6 +1,6 @@
 <footer class="main-footer">
-    <strong>&copy; 2025 <a href="https://adminlte.io">Inventory Data System</a>.</strong>
-    Developed by Repi Nurmalasari.
+    <strong>&copy; 2025 <a href="https://adminlte.io">Inventory Data Sytem</a>.</strong>
+    Developed by Repi Nurmalasari
     <div class="float-right d-none d-sm-inline-block">
       <b>Version</b> 3.2.0
     </div>
@@ -76,11 +76,27 @@ crossorigin="anonymous"></script>
   $(function () {
     // Initialize DataTable hanya jika element ada
     if ($("#example2").length) {
-      $("#example2").DataTable();
+      $("#example2").DataTable({
+        "responsive": true,
+        "lengthChange": true,
+        "autoWidth": false,
+        "pageLength": 10,
+        "language": {
+          "url": "//cdn.datatables.net/plug-ins/1.13.7/i18n/id.json"
+        }
+      });
     }
     
     if ($('#example').length) {
-      $('#example').DataTable();
+      $('#example').DataTable({
+        "responsive": true,
+        "lengthChange": true,
+        "autoWidth": false,
+        "pageLength": 10,
+        "language": {
+          "url": "//cdn.datatables.net/plug-ins/1.13.7/i18n/id.json"
+        }
+      });
     }
     
     // Initialize CKEditor hanya jika element ada
@@ -97,6 +113,10 @@ crossorigin="anonymous"></script>
         $('#serverside').DataTable({
         processing: true,
         serverSide: true,
+        "responsive": true,
+        "lengthChange": true,
+        "autoWidth": false,
+        "pageLength": 10,
         ajax: {
           url: 'mahasiswa-serverside.php?action=table_data',
           type: 'POST'

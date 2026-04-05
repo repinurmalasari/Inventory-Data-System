@@ -94,6 +94,7 @@ $data_json   = json_encode($data);
                             <h3 class="card-title">Tabel Data Pegawai</h3>
                         </div>
                         <div class="card-body">
+                            <div class="table-responsive">
                             <table class="table table-bordered table-striped">
                                 <thead>
                                     <tr>
@@ -107,6 +108,7 @@ $data_json   = json_encode($data);
                                 </thead>
                                 <tbody id="live_data"></tbody>
                             </table>
+                            </div>
                         </div>
                     </div>
                 </div>

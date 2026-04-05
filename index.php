@@ -88,16 +88,7 @@ $data_mahasiswa = $data_table;
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item"><a href="index.php">Home</a></li>
-              <li class="breadcrumb-item active"><a href="index2.php">
-                 <?php 
-                  // Level 3 = Operator Mahasiswa
-                  if($_SESSION['level'] == '3') {
-                      echo 'Data Mahasiswa';
-                  } else {
-                      echo 'Data Barang';
-                  }
-                  ?>
-              </a></li>
+              <li class="breadcrumb-item active"><a href="index2.php">Data Barang</a></li>
             </ol>
           </div><!-- /.col -->
         </div><!-- /.row -->

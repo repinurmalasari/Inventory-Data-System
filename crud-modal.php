@@ -302,7 +302,7 @@ if (isset($_POST['ubah'])) {
 
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Kembali</button>
-        <button type="submit" name="ubah" class="btn btn-primary">Ubah</button>
+        <button type="submit" name="ubah" class="btn btn-success">Ubah</button>
       </div>
       </form>
     </div>
